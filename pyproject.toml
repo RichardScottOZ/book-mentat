@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "book-mentat"
+version = "0.2.0"
+description = "Hybrid local RAG and full-text search for Calibre libraries, ebooks, RPG PDFs, and paper-mentat collections"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "requests>=2.28.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+pdf = ["pypdf>=4.0.0"]
+pymupdf = ["pymupdf>=1.24.0"]
+vector = ["chromadb>=0.5.0"]
+local-embed = ["sentence-transformers>=3.0.0"]
+all = [
+    "pypdf>=4.0.0",
+    "chromadb>=0.5.0",
+    "sentence-transformers>=3.0.0",
+]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+book-mentat = "book_mentat.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["book_mentat*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

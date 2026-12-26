@@ -1,0 +1,47 @@
+# book-mentat Configuration
+
+# Where index.db (SQLite manifest + FTS5) and ChromaDB vectors are stored
+# Can also be set via BOOK_MENTAT_DATA_DIR env var
+data_dir: "data"
+collection: "library"
+
+# Chunking
+chunk_size: 1000
+chunk_overlap: 150
+
+# Supported document extensions
+supported_extensions:
+  - ".epub"
+  - ".pdf"
+  - ".txt"
+  - ".md"
+
+# Retrieval
+enable_vector_search: true
+top_k: 6
+rrf_k: 60
+max_context_chars: 12000
+
+# Embeddings (provider: "ollama", "sentence_transformers", "openai", or "none")
+embedding_provider: "ollama"
+embedding_model: "nomic-embed-text"
+embedding_batch_size: 32
+
+# Optional cross-encoder reranker (requires sentence-transformers)
+# Example: "BAAI/bge-reranker-v2-m3" or "cross-encoder/ms-marco-MiniLM-L-6-v2"
+reranker_model: ""
+
+# LLM for grounded Q&A (provider: "ollama" or "openai")
+llm_provider: "ollama"
+ollama_base_url: "http://localhost:11434"  # or OLLAMA_BASE_URL env var
+ollama_model: "llama3.2"
+ollama_timeout: 120
+
+# OpenAI-compatible API (optional)
+# openai_api_key: ""  # or OPENAI_API_KEY env var
+openai_base_url: "https://api.openai.com/v1"
+openai_model: "gpt-4o-mini"
+openai_timeout: 60
+
+# Keep true unless behind a corporate proxy with custom certificates
+ssl_verify: true

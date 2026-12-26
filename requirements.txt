@@ -1,7 +1,4 @@
-llama-index 
-EbookLib
-html2text
-llama-index-embeddings-huggingface
-llama-index-llms-ollama
-llama-index-vector-stores-chroma
-chroma
+requests>=2.28.0
+pyyaml>=6.0
+pypdf>=4.0.0
+chromadb>=0.5.0
